@@ -16,10 +16,11 @@ fn main() {
             .to_str()
             .unwrap()
             .strip_suffix(".ics")
-            .unwrap();
+            .unwrap()
+            .replace('\\', "/");
         let abspath = Path::new(crate_dir).join(entry.as_path());
         let zonepath = abspath.to_str().unwrap();
-        tzmap.entry(zonename.to_owned(), format!("include_str!(\"{zonepath}\")"));
+        tzmap.entry(zonename, format!("include_str!({zonepath:?})"));
     }
 
     let dest_path = Path::new(&out_dir).join("timezones.rs");
